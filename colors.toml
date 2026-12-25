@@ -22,8 +22,19 @@ mode = "light"
 # is intentional.
 
 # ── Structure ────────────────────────────────────────────────────────────────
-accent               = "#EDA870"
-selection            = "#EDA870"
+# Slot-exact salmon for the CDE surfaces it marks: active titlebar/border,
+# selection highlight in terminals and GTK, focus, hover
+# (hyprland_active_border, selection_background). The semantic `selection`
+# is a 25% salmon wash of the canvas — the highlight the generated apps
+# measure foreground against (btop, fcitx5, hermes, t3code, the generated
+# Neovim spec) — so black ink on it reads at 12.7:1 and the deepened accent
+# still stands out at 3.2:1. The semantic `accent` is a hue-preserving
+# deepening of the salmon (#9E5C2E, 3.4:1 on the light-slate canvas): salmon
+# at 1.3:1 is invisible as the icon, btop-highlight, and countdown color the
+# accent key feeds, so only that generic role recalibrates — the same
+# recalibration philosophy as the ANSI palette below.
+accent               = "#9E5C2E"
+selection            = "#D3C7BF"
 selection_background = "#EDA870"
 selection_foreground = "#000000"
 
@@ -35,10 +46,28 @@ lighter_background   = "#ADCED7"
 foreground           = "#000000"
 dark_foreground      = "#414850"
 light_foreground     = "#373E46"
+bright_foreground    = "#000000"
+muted                = "#373E46"
 
 # Semantic colors without a color0..color15 slot.
 orange               = "#6F4219"   # battery/low indicators; not yellow
 brown                = "#63472F"
+
+# Semantic names the templates consume, spelled out so `omarchy agent look
+# theme` and the theme contract read the same palette the resolver derives
+# from color0..color15 below. Same values, no visual change.
+red                  = "#7A1418"
+yellow               = "#4E3A11"
+green                = "#25442F"
+cyan                 = "#1C424D"
+blue                 = "#2B3F51"
+magenta              = "#5B3137"
+bright_red           = "#5B0D10"
+bright_yellow        = "#392A0B"
+bright_green         = "#1A3122"
+bright_cyan          = "#143038"
+bright_blue          = "#1F2E3C"
+bright_magenta       = "#432327"
 
 # ── Hyprland borders ───────────────────────────────────────────────────────
 # Slot-exact CDE window frames: vivid warm salmon marks the active window;
