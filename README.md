@@ -14,7 +14,7 @@ See [Solstice Daylight](https://github.com/circumspace/omarchy-solstice-daylight
 
 ## Preview
 
-![Solstice Reef](screenshots/reef.png)
+![Solstice Reef](preview.png)
 
 ## Install
 
@@ -45,17 +45,14 @@ git clone https://github.com/circumspace/omarchy-solstice-reef-theme \
 | Steel (light steel blue) | `#93ABBF` | `Default.dp` slot 8, exact |
 | Canvas (terminal, content) | `#CAD1D9` | CDE default backdrop |
 
-Full provenance in [`palette.txt`](palette.txt).
-
 ## What's themed
 
 - **Hyprland** — bright salmon active border (`#EDA870`) over the CDE slot-2
   grey inactive frame (`#999999`) — vivid warm vs subdued neutral, so focus
   is always obvious.
 - **GTK 3 / GTK 4** — teal chrome over tan window bodies, light-slate content,
-  salmon selection; sharp CDE corners (`border-radius: 0`). GTK loads user CSS
-  once at startup, so **restart** GTK apps after switching *into or out of*
-  this theme for colors to take.
+  salmon selection, via the generated templates; colors follow `colors.toml`
+  like the stock themes.
 - **Terminal** — Ghostty / Alacritty / Kitty / foot palettes generated from
   `colors.toml`; terminals sit on the light-slate canvas with ANSI colors
   calibrated to ~7:1 (normals) and ~9:1 (brights).
@@ -75,8 +72,6 @@ with the Motif colorset derived from this palette's chrome (`bg #4992A7`,
 SandLight, CircuitBoards, Lattice, PinStripe, RicePaper, RakedSand, Wooly,
 Ankh**. Regenerate them with
 [circumspace/scripts `gen-cde-wallpapers`](https://github.com/circumspace/scripts).
-
-![Solstice Reef backgrounds](backgrounds.jpg)
 
 ## License
 
