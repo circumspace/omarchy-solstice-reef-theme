@@ -43,6 +43,7 @@ git clone https://github.com/circumspace/omarchy-solstice-reef-theme \
 | Teal (chrome, menubars, front panel) | `#4992A7` | `Default.dp` slot 6, exact |
 | Rose (secondary accent) | `#B7878D` | `Default.dp` slot 7, exact |
 | Steel (light steel blue) | `#93ABBF` | `Default.dp` slot 8, exact |
+| Accent (icons, highlights) | `#2E6B7E` | slot-6 teal, deepened for 3:1 on canvas |
 | Canvas (terminal, content) | `#CAD1D9` | CDE default backdrop |
 
 ## What's themed

@@ -28,12 +28,12 @@ mode = "light"
 # is a 25% salmon wash of the canvas — the highlight the generated apps
 # measure foreground against (btop, fcitx5, hermes, t3code, the generated
 # Neovim spec) — so black ink on it reads at 12.7:1 and the deepened accent
-# still stands out at 3.2:1. The semantic `accent` is a hue-preserving
-# deepening of the salmon (#9E5C2E, 3.4:1 on the light-slate canvas): salmon
-# at 1.3:1 is invisible as the icon, btop-highlight, and countdown color the
+# still stands out at 3.2:1. The semantic `accent` is the CDE slot-6 chrome
+# teal deepened (#2E6B7E, 3.9:1 on the light-slate canvas): the salmon at
+# 1.3:1 is invisible as the icon, btop-highlight, and countdown color the
 # accent key feeds, so only that generic role recalibrates — the same
 # recalibration philosophy as the ANSI palette below.
-accent               = "#9E5C2E"
+accent               = "#2E6B7E"
 selection            = "#D3C7BF"
 selection_background = "#EDA870"
 selection_foreground = "#000000"
