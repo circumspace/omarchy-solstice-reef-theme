@@ -15,11 +15,11 @@ mode = "light"
 # Steel    #93ABBF  light steel blue (slot 8)
 #
 # Terminal templates bind to 'background', which carries the light-slate
-# canvas — the CDE default desktop backdrop color. Desktop chrome stays via
-# hand-pinned gtk3/gtk4.css (teal chrome on tan window bodies) and the
-# wallpaper base. color0/color7 are pinned to background/foreground by the
-# resolver, so the inverted light-theme ANSI (black = canvas, white = ink)
-# is intentional.
+# canvas — the CDE default desktop backdrop color. The wallpaper base derives
+# from the chrome role. The semantic keys below are the single source of truth;
+# the resolver derives the canonical color0..color15 ANSI slots from them,
+# exactly like the stock themes. (color0/color7 pin to background/foreground,
+# so the inverted light-theme ANSI — black = canvas, white = ink — is intended.)
 
 # ── Structure ────────────────────────────────────────────────────────────────
 # Slot-exact salmon for the CDE surfaces it marks: active titlebar/border,
@@ -49,13 +49,10 @@ light_foreground     = "#373E46"
 bright_foreground    = "#000000"
 muted                = "#373E46"
 
-# Semantic colors without a color0..color15 slot.
+# Semantic colors the templates consume (the resolver derives the canonical
+# color0..color15 ANSI slots from these).
 orange               = "#6F4219"   # battery/low indicators; not yellow
 brown                = "#63472F"
-
-# Semantic names the templates consume, spelled out so `omarchy agent look
-# theme` and the theme contract read the same palette the resolver derives
-# from color0..color15 below. Same values, no visual change.
 red                  = "#7A1418"
 yellow               = "#4E3A11"
 green                = "#25442F"
@@ -76,23 +73,7 @@ bright_magenta       = "#432327"
 hyprland_active_border   = "#EDA870"
 hyprland_inactive_border = "#999999"
 
-# ── ANSI 16-color palette (canonical) ──────────────────────────────────────
-# Hue-preserved recalibrations of the CDE chrome/salmon/rose/steel family
-# with saturation raised ~20-25%, targeting ~7:1 (normals) and ~9:1 (brights)
-# on the light-slate canvas — colored text reads clearly at a glance.
-color0  = "#CAD1D9"   # black   (pinned to background/canvas by the resolver)
-color1  = "#7A1418"   # red     (CDE icon red #CC3339, recalibrated 7:1)
-color2  = "#25442F"   # green   (sage, 7:1)
-color3  = "#4E3A11"   # yellow  (amber #C4983B, recalibrated 7:1)
-color4  = "#2B3F51"   # blue    (steel #93ABBF, recalibrated 7:1)
-color5  = "#5B3137"   # magenta (CDE rose #B7878D, recalibrated 7:1)
-color6  = "#1C424D"   # cyan    (CDE dark teal #3E7C8D, recalibrated 7:1)
-color7  = "#000000"   # white   (ink — foreground)
-color8  = "#373E46"   # br black  (muted, 7:1)
-color9  = "#5B0D10"   # br red
-color10 = "#1A3122"   # br green
-color11 = "#392A0B"   # br yellow
-color12 = "#1F2E3C"   # br blue
-color13 = "#432327"   # br magenta
-color14 = "#143038"   # br cyan
-color15 = "#000000"   # br white  (bright foreground)
+# The semantic ANSI keys above are the source of truth; the resolver derives
+# the canonical color0..color15 slots from them. Hue-preserved recalibrations
+# of the CDE chrome/salmon/rose/steel family with saturation raised ~20-25%,
+# targeting ~7:1 (normals) and ~9:1 (brights) on the light-slate canvas.
