@@ -1,42 +1,11 @@
 mode = "light"
 
-# Solstice Reef — the authentic Common Desktop Environment "Default"
-# palette (cde/programs/palettes/Default.dp in cdesktopenv/cde), pixel-
-# cross-checked against the SourceForge LinuxBuild wiki screenshots
-# (CDE-3.png … CDE-8.png). Every chrome color below is exact.
-#
-# Salmon   #EDA870  active titlebar/border, selection, focus, hover (slot 1)
-# Grey     #999999  inactive window borders (slot 2)
-# Slate    #8998AA  workspace 1/3 buttons, secondary chrome (slot 3)
-# D.Slate  #686F82  workspace 2/4 buttons, troughs, recessed (slot 4)
-# Tan      #C6B2A8  window bodies, icon areas (slot 5)
-# Teal     #4992A7  menubars, front panel, window chrome (slot 6)
-# Rose     #B7878D  secondary accent (slot 7)
-# Steel    #93ABBF  light steel blue (slot 8)
-#
-# Terminal templates bind to 'background', which carries the light-slate
-# canvas — the CDE default desktop backdrop color. The wallpaper base derives
-# from the chrome role. The semantic keys below are the single source of truth;
-# the resolver derives the canonical color0..color15 ANSI slots from them,
-# exactly like the stock themes. (color0/color7 pin to background/foreground,
-# so the inverted light-theme ANSI — black = canvas, white = ink — is intended.)
-
-# ── Structure ────────────────────────────────────────────────────────────────
-# Slot-exact salmon for the CDE surfaces it marks: active titlebar/border,
-# selection highlight in terminals and GTK, focus, hover
-# (hyprland_active_border, selection_background). The semantic `selection`
-# is a 25% salmon wash of the canvas — the highlight the generated apps
-# measure foreground against (btop, fcitx5, hermes, t3code, the generated
-# Neovim spec) — so black ink on it reads at 12.7:1 and the deepened accent
-# still stands out at 3.2:1. The semantic `accent` is the CDE slot-6 chrome
-# teal deepened (#2E6B7E, 3.9:1 on the light-slate canvas): the salmon at
-# 1.3:1 is invisible as the icon, btop-highlight, and countdown color the
-# accent key feeds, so only that generic role recalibrates — the same
-# recalibration philosophy as the ANSI palette below.
-accent               = "#2E6B7E"
-selection            = "#D3C7BF"
-selection_background = "#EDA870"
-selection_foreground = "#000000"
+# Solstice Reef — Default.dp: light slate with focus derived from the teal panel (slot 6), not salmon.
+# btop uses accent on selection. Terminals use the explicit selection pair.
+accent               = "#004452"
+selection            = "#8AB5C1"
+selection_background = "#2E6B7E"
+selection_foreground = "#FFFFFF"
 
 background           = "#CAD1D9"
 dark_background      = "#686F82"
@@ -49,31 +18,21 @@ light_foreground     = "#373E46"
 bright_foreground    = "#000000"
 muted                = "#373E46"
 
-# Semantic colors the templates consume (the resolver derives the canonical
-# color0..color15 ANSI slots from these).
-orange               = "#6F4219"   # battery/low indicators; not yellow
-brown                = "#63472F"
-red                  = "#7A1418"
-yellow               = "#4E3A11"
-green                = "#25442F"
-cyan                 = "#1C424D"
-blue                 = "#2B3F51"
-magenta              = "#5B3137"
-bright_red           = "#5B0D10"
-bright_yellow        = "#392A0B"
-bright_green         = "#1A3122"
-bright_cyan          = "#143038"
-bright_blue          = "#1F2E3C"
-bright_magenta       = "#432327"
+# Bright variants use deeper ink on light paper.
+orange               = "#914316"
+brown                = "#724634"
+red                  = "#9B2C32"
+yellow               = "#785012"
+green                = "#246040"
+cyan                 = "#10616C"
+blue                 = "#305487"
+magenta              = "#873859"
+bright_red           = "#800E26"
+bright_yellow        = "#673900"
+bright_green         = "#004D31"
+bright_cyan          = "#004C5D"
+bright_blue          = "#123E79"
+bright_magenta       = "#771B54"
 
-# ── Hyprland borders ───────────────────────────────────────────────────────
-# Slot-exact CDE window frames: vivid warm salmon marks the active window;
-# the inactive frame is the CDE slot-2 neutral grey — deliberately subdued
-# so focus never reads as ambiguous. Teal chrome lives on the bar and GTK.
-hyprland_active_border   = "#EDA870"
+hyprland_active_border = "#2E6B7E"
 hyprland_inactive_border = "#999999"
-
-# The semantic ANSI keys above are the source of truth; the resolver derives
-# the canonical color0..color15 slots from them. Hue-preserved recalibrations
-# of the CDE chrome/salmon/rose/steel family with saturation raised ~20-25%,
-# targeting ~7:1 (normals) and ~9:1 (brights) on the light-slate canvas.

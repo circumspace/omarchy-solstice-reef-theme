@@ -1,20 +1,8 @@
 # Solstice — Reef
 
-An Omarchy theme built on the **original CDE "Default" palette**
-(`Default.dp`): teal chrome like reef water, salmon active borders and
-selection like coral, tan window bodies, and a light-slate canvas.
+A light-slate desktop with teal and steel-blue patterns. Reef takes the panel teal from the [CDE Default palette](https://github.com/cdesktopenv/cde/blob/master/cde/programs/palettes/Default.dp) and deepens it for focused windows and terminal selections instead of using the original salmon.
 
-Every core color is slot-exact from the palette file every CDE workstation
-shipped with, pixel-verified against the
-[LinuxBuild wiki screenshots](https://sourceforge.net/p/cdesktopenv/wiki/LinuxBuild/).
-See [Solstice Daylight](https://github.com/circumspace/omarchy-solstice-daylight-theme)
-(Solaris 9 capture), [Solstice Nightwatch](https://github.com/circumspace/omarchy-solstice-nightwatch-theme)
-(NsCDE dark companion), and [Solstice Crimson](https://github.com/circumspace/omarchy-solstice-crimson-theme)
-(Crimson4) for the other palettes in the family.
-
-## Preview
-
-![Solstice Reef](preview.png)
+![Solstice Reef with Neovim, btop, a terminal and Folio on the teal and steel blue Solyaris wallpaper](preview.png)
 
 ## Install
 
@@ -22,57 +10,38 @@ See [Solstice Daylight](https://github.com/circumspace/omarchy-solstice-daylight
 omarchy theme install https://github.com/circumspace/omarchy-solstice-reef-theme
 ```
 
-Then select **Solstice Reef** from the Omarchy theme picker.
-
-Or manually:
+Select **Solstice Reef** in the theme picker. For a manual install, clone the repository instead:
 
 ```bash
-git clone https://github.com/circumspace/omarchy-solstice-reef-theme \
-  ~/.config/omarchy/themes/solstice-reef
+git clone https://github.com/circumspace/omarchy-solstice-reef-theme ~/.config/omarchy/themes/solstice-reef
+omarchy theme set solstice-reef
 ```
 
 ## Palette
 
-| Role | Hex | Source |
-|------|-----|--------|
-| Salmon (selection, active border) | `#EDA870` | `Default.dp` slot 1, exact |
-| Grey (inactive border) | `#999999` | `Default.dp` slot 2, exact |
-| Slate (workspace 1/3) | `#8998AA` | `Default.dp` slot 3, exact |
-| Dark slate (workspace 2/4, troughs) | `#686F82` | `Default.dp` slot 4, exact |
-| Tan (window bodies) | `#C6B2A8` | `Default.dp` slot 5, exact |
-| Teal (chrome, menubars, front panel) | `#4992A7` | `Default.dp` slot 6, exact |
-| Rose (secondary accent) | `#B7878D` | `Default.dp` slot 7, exact |
-| Steel (light steel blue) | `#93ABBF` | `Default.dp` slot 8, exact |
-| Accent (icons, highlights) | `#2E6B7E` | slot-6 teal, deepened for 3:1 on canvas |
-| Canvas (terminal, content) | `#CAD1D9` | CDE default backdrop |
+| Role | Color |
+| --- | --- |
+| Canvas | `#CAD1D9` |
+| Body text | `#000000` |
+| Focused window and terminal selection | `#2E6B7E` |
+| Selected terminal text | `#FFFFFF` |
+| Inactive window | `#999999` |
+| Prompts and btop selected text | `#004452` |
+| btop selected row | `#8AB5C1` |
 
-## What's themed
+Omarchy generates the terminal, editor and shell palettes from [`colors.toml`](colors.toml). The six standard terminal hues and their six bright variants use deeper ink for emphasis. The lowest contrast among these twelve colors is 4.61:1 on the canvas. Selected text in btop has 4.85:1 contrast against its row.
 
-- **Hyprland** — bright salmon active border (`#EDA870`) over the CDE slot-2
-  grey inactive frame (`#999999`) — vivid warm vs subdued neutral, so focus
-  is always obvious.
-- **GTK 3 / GTK 4** — teal chrome over tan window bodies, light-slate content,
-  salmon selection, via the generated templates; colors follow `colors.toml`
-  like the stock themes.
-- **Terminal** — Ghostty / Alacritty / Kitty / foot palettes generated from
-  `colors.toml`; terminals sit on the light-slate canvas with ANSI colors
-  calibrated to ~7:1 (normals) and ~9:1 (brights).
-- **Browser chrome** — `chromium.theme` sets the frame tint; apply with
-  `omarchy theme set browser` (the policy write needs sudo). For full
-  toolbar/tab colors, enable **Use GTK** in the browser's appearance settings —
-  Chromium picks up this theme's GTK CSS.
-- **Neovim** — generated from `colors.toml` by Omarchy 4's theme pipeline.
-- **btop, Zed/VS Code, Helix** — generated from `colors.toml`.
+## Wallpapers and bar
 
-## Wallpapers
+The preview shows **Solyaris** with the transparent top bar and four equally sized, undimmed windows. The theme leaves your bar layout, fonts, window corners and opacity settings alone.
 
-Eleven procedurally-generated backdrops in `backgrounds/` (6K), rendered at
-an 8× tile scale from [NsCDE](https://github.com/NsCDE/NsCDE) XPM patterns
-with the Motif colorset derived from this palette's chrome (`bg #4992A7`,
-`ts #ADCED8`, `bs #244953`, `sel #3E7C8D`): **Solyaris, Dune, Toronto,
-SandLight, CircuitBoards, Lattice, PinStripe, RicePaper, RakedSand, Wooly,
-Ankh**. Regenerate them with
-[circumspace/scripts `gen-cde-wallpapers`](https://github.com/circumspace/scripts).
+The [eleven 6K wallpapers](backgrounds/) use [NsCDE](https://github.com/NsCDE/NsCDE) tile patterns at 8× scale. Their colors keep the clock, logo and workspace indicators visible through a clear bar. Cycle wallpapers with `omarchy theme bg next`. For a busy personal photo, try `omarchy bar background glassy` or `omarchy bar background opaque`. Use `omarchy bar background none` to return to a clear bar.
+
+Captured with [Omarchy Theme Photograph](https://github.com/andreas-bylund/omarchy-theme-photograph).
+
+## Other Solstice themes
+
+[Crimson](https://github.com/circumspace/omarchy-solstice-crimson-theme) · [Daylight](https://github.com/circumspace/omarchy-solstice-daylight-theme) · [Nightwatch](https://github.com/circumspace/omarchy-solstice-nightwatch-theme) · [Duskwatch](https://github.com/circumspace/omarchy-solstice-duskwatch-theme)
 
 ## License
 
