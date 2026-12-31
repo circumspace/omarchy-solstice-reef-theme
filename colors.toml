@@ -1,22 +1,22 @@
 mode = "light"
 
-# Solstice Reef — Default.dp: light slate with focus derived from the teal panel (slot 6), not salmon.
+# Solstice Reef — Default.dp: light slate and teal with a soft salmon selection.
 # btop uses accent on selection. Terminals use the explicit selection pair.
 accent               = "#004452"
-selection            = "#8AB5C1"
+selection            = "#DEC3AE"
 selection_background = "#2E6B7E"
 selection_foreground = "#FFFFFF"
 
 background           = "#CAD1D9"
-dark_background      = "#686F82"
+dark_background      = "#A3ADB9"
 darker_background    = "#4A5866"
 lighter_background   = "#ADCED7"
 
 foreground           = "#000000"
-dark_foreground      = "#414850"
-light_foreground     = "#373E46"
+dark_foreground      = "#303840"
+light_foreground     = "#303840"
 bright_foreground    = "#000000"
-muted                = "#373E46"
+muted                = "#303840"
 
 # Bright variants use deeper ink on light paper.
 orange               = "#914316"
